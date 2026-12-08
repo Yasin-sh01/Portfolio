@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Creative Developer & Designer</title>
+    
+    <!-- فونت‌های انگلیسی (Inter / Plus Jakarta Sans) و فارسی (Vazirmatn) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- آیکون‌های مینیمال Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        en: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        fa: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        base: '#08090d',
+                        surface: '#11131a',
+                        accent: '#38bdf8',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنظیمات پایه و فونت پویا بر اساس زبان */
+        body {
+            background-color: #08090d;
+            color: #f8fafc;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        html[lang="fa"] body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08090d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272b38;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        /* افکت شیشه‌ای بسیار ظریف و مینیمال */
+        .minimal-glass {
+            background: rgba(17, 19, 26, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .minimal-card {
+            background: rgba(17, 19, 26, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, background-color 0.35s ease;
+        }
+
+        .minimal-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.18);
+            background: rgba(23, 26, 36, 0.75);
+        }
+
+        /* قاب ظریف و مدرن عکس پروفایل */
+        .avatar-glow {
+            box-shadow: 0 0 60px -15px rgba(56, 189, 248, 0.25);
+        }
+
+        /* انیمیشن نرم ظاهر شدن هنگام اسکرول */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* خط چشمک‌زن تایپ */
+        .cursor-blink::after {
+            content: '_';
+            color: #38bdf8;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-400/20 selection:text-sky-200">
+
+    <!-- نور محیطی بسیار نرم و مینیمال در بالای صفحه -->
+    <div class="fixed top-[-20%] left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-sky-500/[0.07] rounded-full blur-[130px] pointer-events-none z-0"></div>
+
+    <!-- هدر مینیمال شناور -->
+    <header class="fixed top-5 inset-x-0 z-40 px-4">
+        <nav class="max-w-5xl mx-auto minimal-glass rounded-full px-5 py-2.5 flex items-center justify-between shadow-2xl shadow-black/40">
+            <!-- نام / برند -->
+            <a href="#hero" class="flex items-center gap-2.5 text-sm font-bold tracking-tight text-white">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                <span data-i18n="brand">Portfolio.</span>
+            </a>
+
+            <!-- لینک‌های منو (دسکتاپ) -->
+            <div class="hidden md:flex items-center gap-7 text-xs font-medium text-slate-400">
+                <a href="#about" data-i18n="navAbout" class="hover:text-white transition-colors">About</a>
+                <a href="#projects" data-i18n="navProjects" class="hover:text-white transition-colors">Work</a>
+                <a href="#skills" data-i18n="navSkills" class="hover:text-white transition-colors">Stack</a>
+                <a href="#contact" data-i18n="navContact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+
+            <!-- دکمه تغییر زبان و دکمه منوی موبایل -->
+            <div class="flex items-center gap-2">
+                <button id="lang-toggle" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-slate-200 transition-all active:scale-95">
+                    <i class="ph ph-globe text-sky-400 text-sm"></i>
+                    <span id="lang-label">فارسی</span>
+                </button>
+
+                <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 rounded-full hover:bg-white/10 text-slate-300 transition">
+                    <i class="ph ph-list text-lg"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- منوی موبایل -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-5xl mx-auto mt-2 minimal-glass rounded-2xl p-3 flex-col gap-1 text-xs font-medium text-slate-300">
+            <a href="#about" data-i18n="navAbout" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition">About</a>
+            <a href="#projects" data-i18n="navProjects" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition">Work</a>
+            <a href="#skills" data-i18n="navSkills" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition">Stack</a>
+            <a href="#contact" data-i18n="navContact" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 hover:text-white transition">Contact</a>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-5xl mx-auto px-5">
+        
+        <!-- بخش معرفی اصلی (Hero Section) -->
+        <section id="hero" class="min-h-[92vh] flex items-center pt-28 pb-16">
+            <div class="w-full flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+                
+                <!-- متن معرفی -->
+                <div class="flex-1 text-center md:text-start space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs text-slate-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        <span data-i18n="statusBadge">Available for new projects</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
+                        <span data-i18n="greeting">Hi, I'm</span>
+                        <span id="hero-name" contenteditable="true" spellcheck="false" class="text-sky-400 border-b border-dashed border-white/20 hover:border-sky-400 outline-none cursor-text">Yasin Shahbazi Azad</span><span class="text-sky-400">.</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl font-medium text-slate-300 h-7">
+                        <span id="typing-text" class="cursor-blink"></span>
+                    </p>
+
+                    <p data-i18n="heroBio" class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-lg mx-auto md:mx-0">
+                        I design and build clean, fast, and user-centric digital products. Focused on minimalist aesthetics, smooth interactions, and solid full-stack architecture.
+                    </p>
+
+                    <!-- دکمه‌های ساده و شیک -->
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+                        <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-base font-bold text-xs sm:text-sm hover:bg-slate-200 transition-all">
+                            <span data-i18n="ctaWork">View Selected Work</span>
+                            <i class="ph-bold ph-arrow-up-right text-sm rtl:rotate-[-90deg]"></i>
+                        </a>
+                        <button onclick="openAddProjectModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full minimal-card text-slate-200 hover:text-white font-semibold text-xs sm:text-sm">
+                            <i class="ph ph-plus text-sky-400"></i>
+                            <span data-i18n="ctaAdd">Add Project</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بخش عکس پروفایل مینیمال و قابل تغییر -->
+                <div class="flex flex-col items-center">
+                    <div class="relative group">
+                        <div class="w-48 h-48 sm:w-60 sm:h-60 rounded-full p-1 bg-gradient-to-b from-white/20 to-white/[0.02] avatar-glow">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-surface relative">
+                                <img id="profile-image" 
+                                     src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" 
+                                     onerror="this.src='https://placehold.co/600x600/11131a/38bdf8?text=Photo'"
+                                     alt="Profile Photo" 
+                                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                
+                                <!-- لایه آپلود هنگام هاور -->
+                                <label for="profile-upload-input" class="absolute inset-0 bg-black/65 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-1.5 cursor-pointer text-white text-center p-4">
+                                    <i class="ph ph-camera text-2xl text-sky-400"></i>
+                                    <span data-i18n="uploadHover" class="text-xs font-semibold">Change Photo</span>
+                                </label>
+                                <input type="file" id="profile-upload-input" accept="image/*" class="hidden">
+                            </div>
+                        </div>
+                    </div>
+                    <label for="profile-upload-input" class="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-sky-400 cursor-pointer transition-colors">
+                        <i class="ph ph-upload-simple"></i>
+                        <span data-i18n="uploadBtn">Upload your photo</span>
+                    </label>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- خط جداکننده ظریف -->
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+        <!-- بخش درباره من (About) -->
+        <section id="about" class="py-20 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-4">
+                    <span data-i18n="aboutLabel" class="text-xs font-bold uppercase tracking-widest text-sky-400">About</span>
+                    <h2 data-i18n="aboutTitle" class="text-2xl sm:text-3xl font-bold text-white mt-2">Simplicity meets functionality.</h2>
+                </div>
+                <div class="md:col-span-8 space-y-5 text-slate-400 text-sm sm:text-base leading-relaxed">
+                    <p data-i18n="aboutDesc">
+                        I am a web developer and UI designer passionate about crafting minimalist interfaces backed by reliable engineering. Every line of code and pixel is placed with purpose to ensure speed, clarity, and an effortless user experience across all devices.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/[0.07]">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-white" data-i18n="stat1Num">25+</div>
+                            <div class="text-xs text-slate-500 mt-1" data-i18n="stat1Label">Projects Completed</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-white" data-i18n="stat2Num">4+ Yrs</div>
+                            <div class="text-xs text-slate-500 mt-1" data-i18n="stat2Label">Experience</div>
+                        </div>
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold text-white" data-i18n="stat3Num">100%</div>
+                            <div class="text-xs text-slate-500 mt-1" data-i18n="stat3Label">Responsive Design</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+        <!-- بخش پروژه‌ها و سایت‌ها (Selected Work) -->
+        <section id="projects" class="py-20 reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span data-i18n="workLabel" class="text-xs font-bold uppercase tracking-widest text-sky-400">Portfolio</span>
+                    <h2 data-i18n="workTitle" class="text-2xl sm:text-3xl font-bold text-white mt-2">Selected Websites & Projects</h2>
+                </div>
+
+                <!-- فیلترهای ساده و مینیمال -->
+                <div class="flex flex-wrap items-center gap-1.5" id="filter-buttons">
+                    <button data-filter="all" data-i18n="filterAll" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-base transition">All</button>
+                    <button data-filter="fullstack" data-i18n="filterFullstack" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-400 hover:text-white transition">Full-Stack</button>
+                    <button data-filter="ui" data-i18n="filterUi" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-400 hover:text-white transition">UI / Web</button>
+                </div>
+            </div>
+
+            <!-- گرید پروژه‌ها -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- کارت‌ها توسط جاوااسکریپت ساخته می‌شوند -->
+            </div>
+        </section>
+
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+        <!-- بخش مهارت‌ها (Tech Stack) -->
+        <section id="skills" class="py-20 reveal">
+            <div class="mb-10">
+                <span data-i18n="stackLabel" class="text-xs font-bold uppercase tracking-widest text-sky-400">Capabilities</span>
+                <h2 data-i18n="stackTitle" class="text-2xl sm:text-3xl font-bold text-white mt-2">Core Technologies</h2>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                <div class="minimal-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center">
+                    <i class="ph ph-file-py text-2xl text-amber-400"></i>
+                    <span class="text-xs font-semibold text-slate-200">Python</span>
+                </div>
+                <div class="minimal-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center">
+                    <i class="ph ph-brackets-curly text-2xl text-emerald-400"></i>
+                    <span class="text-xs font-semibold text-slate-200">Django</span>
+                </div>
+                <div class="minimal-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center">
+                    <i class="ph ph-file-html text-2xl text-orange-400"></i>
+                    <span class="text-xs font-semibold text-slate-200">HTML5</span>
+                </div>
+                <div class="minimal-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center">
+                    <i class="ph ph-file-css text-2xl text-sky-400"></i>
+                    <span class="text-xs font-semibold text-slate-200">CSS3</span>
+                </div>
+                <div class="minimal-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center">
+                    <i class="ph ph-file-js text-2xl text-yellow-300"></i>
+                    <span class="text-xs font-semibold text-slate-200">JavaScript</span>
+                </div>
+                <div class="minimal-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center">
+                    <i class="ph ph-bezier-curve text-2xl text-pink-400"></i>
+                    <span class="text-xs font-semibold text-slate-200">UI / UX Design</span>
+                </div>
+                <div class="minimal-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center">
+                    <i class="ph ph-git-branch text-2xl text-rose-400"></i>
+                    <span class="text-xs font-semibold text-slate-200">Git & GitHub</span>
+                </div>
+                <div class="minimal-card rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center">
+                    <i class="ph ph-sparkle text-2xl text-violet-400"></i>
+                    <span class="text-xs font-semibold text-slate-200">AI & LLMs</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+        <!-- بخش ارتباط با من (Contact) -->
+        <section id="contact" class="py-20 reveal">
+            <div class="minimal-glass rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+                <div class="space-y-3 max-w-md">
+                    <span data-i18n="contactLabel" class="text-xs font-bold uppercase tracking-widest text-sky-400">Get in Touch</span>
+                    <h2 data-i18n="contactTitle" class="text-2xl sm:text-3xl font-bold text-white">Let's build something great together.</h2>
+                    <p data-i18n="contactDesc" class="text-sm text-slate-400 leading-relaxed">
+                        Have a website or project in mind? Feel free to reach out directly via email or social channels.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto">
+                    <button onclick="copyEmail()" class="inline-flex items-center justify-between gap-4 px-5 py-3.5 rounded-2xl bg-white text-base font-bold text-xs sm:text-sm hover:bg-slate-200 transition">
+                        <span class="font-mono">hello@portfolio.dev</span>
+                        <i class="ph-bold ph-copy text-base"></i>
+                    </button>
+
+                    <div class="flex items-center justify-center md:justify-end gap-2">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-3 rounded-xl minimal-card text-slate-300 hover:text-white">
+                            <i class="ph ph-github-logo text-lg"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-3 rounded-xl minimal-card text-slate-300 hover:text-white">
+                            <i class="ph ph-linkedin-logo text-lg"></i>
+                        </a>
+                        <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="p-3 rounded-xl minimal-card text-slate-300 hover:text-white">
+                            <i class="ph ph-telegram-logo text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر مینیمال -->
+    <footer class="border-t border-white/[0.06] py-8 px-5 text-center text-xs text-slate-500">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span data-i18n="footerText">Crafted with clean code & minimalist design.</span>
+            <span>© 2026</span>
+        </div>
+    </footer>
+
+    <!-- مودال جزئیات پروژه -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="minimal-glass rounded-3xl max-w-lg w-full p-6 sm:p-8 relative border border-white/15">
+            <button onclick="closePreviewModal()" class="absolute top-5 end-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition">
+                <i class="ph ph-x text-lg"></i>
+            </button>
+            <div id="modal-content" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- مودال افزودن پروژه جدید -->
+    <div id="add-project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="minimal-glass rounded-3xl max-w-md w-full p-6 sm:p-8 relative border border-white/15">
+            <button onclick="closeAddProjectModal()" class="absolute top-5 end-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition">
+                <i class="ph ph-x text-lg"></i>
+            </button>
+            <h3 data-i18n="modalAddTitle" class="text-lg font-bold text-white mb-1">Add New Project</h3>
+            <p data-i18n="modalAddSub" class="text-xs text-slate-400 mb-5">Showcase a website or app you've built.</p>
+            
+            <form id="add-project-form" class="space-y-3.5">
+                <div>
+                    <label data-i18n="fieldTitle" class="block text-xs font-medium text-slate-300 mb-1">Project Title</label>
+                    <input type="text" id="proj-title" required placeholder="e.g. Modern SaaS Landing" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
+                </div>
+                <div>
+                    <label data-i18n="fieldCat" class="block text-xs font-medium text-slate-300 mb-1">Category</label>
+                    <select id="proj-category" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
+                        <option value="fullstack" data-i18n="filterFullstack">Full-Stack</option>
+                        <option value="ui" data-i18n="filterUi">UI / Web</option>
+                    </select>
+                </div>
+                <div>
+                    <label data-i18n="fieldDesc" class="block text-xs font-medium text-slate-300 mb-1">Short Description</label>
+                    <textarea id="proj-desc" rows="2" required placeholder="Briefly describe what you built..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs resize-none"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label data-i18n="fieldTags" class="block text-xs font-medium text-slate-300 mb-1">Tech Stack</label>
+                        <input type="text" id="proj-tags" required placeholder="HTML, Tailwind, JS" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
+                    </div>
+                    <div>
+                        <label data-i18n="fieldUrl" class="block text-xs font-medium text-slate-300 mb-1">Live URL</label>
+                        <input type="url" id="proj-link" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label data-i18n="fieldImage" class="block text-xs font-medium text-slate-300 mb-1">Project Preview Image</label>
+                    <div class="flex items-center gap-2">
+                        <label for="proj-image-file" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-medium text-slate-200 cursor-pointer transition">
+                            <i class="ph ph-image text-sky-400"></i>
+                            <span data-i18n="btnUploadImg">Upload</span>
+                        </label>
+                        <input type="file" id="proj-image-file" accept="image/*" class="hidden">
+                        <input type="url" id="proj-image-url" data-i18n-placeholder="placeholderImgUrl" placeholder="Or paste image URL..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 focus:border-sky-400 focus:outline-none text-white text-xs">
+                    </div>
+                    <div id="proj-image-preview-box" class="hidden mt-2 relative h-24 rounded-xl overflow-hidden border border-white/10">
+                        <img id="proj-image-preview" src="" alt="Preview" class="w-full h-full object-cover">
+                        <button type="button" onclick="clearProjectImageUpload()" class="absolute top-1.5 end-1.5 w-6 h-6 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-black transition">
+                            <i class="ph ph-x text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" data-i18n="btnSaveProj" class="w-full py-2.5 rounded-xl bg-white text-base font-bold text-xs hover:bg-slate-200 transition mt-2">
+                    Add to Portfolio
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- اعلان Toast مینیمال -->
+    <div id="toast" class="fixed bottom-6 end-6 z-50 translate-y-20 opacity-0 transition-all duration-300 minimal-glass px-4 py-3 rounded-full border border-white/15 flex items-center gap-2.5 shadow-xl">
+        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+        <span id="toast-message" class="text-xs font-semibold text-white">Done</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // ۱. دیکشنری دوزبانه (انگلیسی پیش‌فرض و فارسی)
+        // ==========================================
+        let currentLang = 'en';
+
+        const translations = {
+            en: {
+                langSwitch: 'فارسی',
+                brand: 'Portfolio.',
+                navAbout: 'About',
+                navProjects: 'Work',
+                navSkills: 'Stack',
+                navContact: 'Contact',
+                statusBadge: 'Available for new projects',
+                greeting: "Hi, I'm",
+                defaultName: 'Yasin Shahbazi Azad',
+                heroBio: 'I design and build clean, fast, and AI-powered web applications. Focused on minimalist UI/UX aesthetics, smooth interactions, and solid Python & Django architecture.',
+                ctaWork: 'View Selected Work',
+                ctaAdd: 'Add Project',
+                uploadHover: 'Change Photo',
+                uploadBtn: 'Upload your photo',
+                aboutLabel: 'About',
+                aboutTitle: 'Simplicity meets functionality.',
+                aboutDesc: 'I am a web developer and UI designer passionate about crafting minimalist interfaces backed by reliable engineering. Every line of code and pixel is placed with purpose to ensure speed, clarity, and an effortless user experience across all devices.',
+                stat1Num: '25+',
+                stat1Label: 'Projects Completed',
+                stat2Num: '4+ Yrs',
+                stat2Label: 'Experience',
+                stat3Num: '100%',
+                stat3Label: 'Responsive Design',
+                workLabel: 'Portfolio',
+                workTitle: 'Selected Websites & Projects',
+                filterAll: 'All',
+                filterFullstack: 'Full-Stack',
+                filterUi: 'UI / Web',
+                stackLabel: 'Capabilities',
+                stackTitle: 'Core Technologies',
+                contactLabel: 'Get in Touch',
+                contactTitle: "Let's build something great together.",
+                contactDesc: 'Have a website or project in mind? Feel free to reach out directly via email or social channels.',
+                footerText: 'Crafted with clean code & minimalist design.',
+                modalAddTitle: 'Add New Project',
+                modalAddSub: "Showcase a website or app you've built.",
+                fieldTitle: 'Project Title',
+                fieldCat: 'Category',
+                fieldDesc: 'Short Description',
+                fieldTags: 'Tech Stack',
+                fieldUrl: 'Live URL',
+                fieldImage: 'Project Preview Image',
+                btnUploadImg: 'Upload',
+                placeholderImgUrl: 'Or paste image URL...',
+                btnSaveProj: 'Add to Portfolio',
+                btnDetails: 'Details',
+                btnLiveDemo: 'Visit Live Website',
+                btnSource: 'Source Code',
+                toastPhoto: 'Profile photo updated!',
+                toastEmail: 'Email copied to clipboard!',
+                toastProjAdded: 'Project added to portfolio!',
+                roles: [
+                    'Python & Django Developer',
+                    'UI/UX Designer',
+                    'AI & Web Solutions Engineer',
+                    'Frontend Web Developer'
+                ]
+            },
+            fa: {
+                langSwitch: 'English',
+                brand: 'پورتفولیو.',
+                navAbout: 'درباره من',
+                navProjects: 'نمونه‌کارها',
+                navSkills: 'مهارت‌ها',
+                navContact: 'تماس با من',
+                statusBadge: 'آماده برای پروژه‌های جدید',
+                greeting: 'سلام، من',
+                defaultName: 'یاسین شهبازی آزاد',
+                heroBio: 'من وب‌اپلیکیشن‌های مدرن، سریع و مبتنی بر هوش مصنوعی طراحی و برنامه‌نویسی می‌کنم. تمرکز من بر طراحی رابط کاربری مینیمال (UI/UX) و توسعه بک‌اند با پایتون و جنگو است.',
+                ctaWork: 'مشاهده پروژه‌ها',
+                ctaAdd: 'افزودن پروژه',
+                uploadHover: 'تغییر عکس',
+                uploadBtn: 'آپلود عکس پروفایل',
+                aboutLabel: 'درباره من',
+                aboutTitle: 'ترکیب سادگی و کارایی بالا.',
+                aboutDesc: 'توسعه‌دهنده وب و طراح رابط کاربری هستم و به ساخت وب‌سایت‌های مینیمال با کدنویسی تمیز و مهندسی‌شده علاقه دارم. تمام جزئیات برای ارائه سرعت بالا و تجربه کاربری بی‌نقص در موبایل و دسکتاپ طراحی می‌شوند.',
+                stat1Num: '+۲۵',
+                stat1Label: 'پروژه موفق',
+                stat2Num: '+۴ سال',
+                stat2Label: 'تجربه کاری',
+                stat3Num: '۱۰۰٪',
+                stat3Label: 'طراحی واکنش‌گرا',
+                workLabel: 'گالری آثار',
+                workTitle: 'پروژه‌ها و وب‌سایت‌های منتخب',
+                filterAll: 'همه',
+                filterFullstack: 'فول‌استک',
+                filterUi: 'طراحی وب',
+                stackLabel: 'تخصص‌ها',
+                stackTitle: 'تکنولوژی‌های کلیدی',
+                contactLabel: 'ارتباط با من',
+                contactTitle: 'بیایید پروژه بعدی را با هم بسازیم.',
+                contactDesc: 'اگر ایده یا وب‌سایتی در ذهن دارید، از طریق ایمیل یا شبکه‌های اجتماعی با من در ارتباط باشید.',
+                footerText: 'طراحی شده با کدنویسی تمیز و سبک مینیمال.',
+                modalAddTitle: 'افزودن پروژه جدید',
+                modalAddSub: 'وب‌سایت یا اپلیکیشنی که ساخته‌اید را اضافه کنید.',
+                fieldTitle: 'عنوان پروژه',
+                fieldCat: 'دسته‌بندی',
+                fieldDesc: 'توضیح کوتاه',
+                fieldTags: 'تکنولوژی‌ها',
+                fieldUrl: 'لینک سایت',
+                fieldImage: 'تصویر پیش‌نمایش پروژه',
+                btnUploadImg: 'آپلود عکس',
+                placeholderImgUrl: 'یا لینک عکس را وارد کنید...',
+                btnSaveProj: 'ثبت در پورتفولیو',
+                btnDetails: 'جزئیات',
+                btnLiveDemo: 'مشاهده آنلاین سایت',
+                btnSource: 'سورس کد',
+                toastPhoto: 'عکس پروفایل به‌روزرسانی شد!',
+                toastEmail: 'آدرس ایمیل کپی شد!',
+                toastProjAdded: 'پروژه جدید به پورتفولیو اضافه شد!',
+                roles: [
+                    'توسعه‌دهنده پایتون و جنگو',
+                    'طراح رابط و تجربه کاربری (UI/UX)',
+                    'توسعه‌دهنده وب و هوش مصنوعی (AI)',
+                    'برنامه‌نویس فرانت‌اند'
+                ]
+            }
+        };
+
+        // ==========================================
+        // ۲. پروژه‌های نمونه دوزبانه همراه با تصاویر باکیفیت
+        // ==========================================
+        const defaultPreviews = {
+            ai: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#082f49"/></linearGradient><radialGradient id="glow1" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs><rect width="800" height="450" fill="url(#g1)"/><circle cx="400" cy="180" r="240" fill="url(#glow1)"/><rect x="130" y="65" width="540" height="320" rx="18" fill="#0b1120" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.5"/><circle cx="158" cy="90" r="5" fill="#475569"/><circle cx="176" cy="90" r="5" fill="#475569"/><circle cx="194" cy="90" r="5" fill="#475569"/><line x1="130" y1="112" x2="670" y2="112" stroke="#ffffff" stroke-opacity="0.08"/><rect x="165" y="140" width="230" height="36" rx="10" fill="#1e293b"/><rect x="335" y="195" width="300" height="54" rx="12" fill="#0284c7" fill-opacity="0.25" stroke="#38bdf8" stroke-opacity="0.4"/><rect x="165" y="270" width="270" height="36" rx="10" fill="#1e293b"/><rect x="165" y="330" width="470" height="32" rx="16" fill="#0f172a" stroke="#ffffff" stroke-opacity="0.12"/><circle cx="615" cy="346" r="10" fill="#38bdf8"/></svg>`),
+            store: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#11131a"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient></defs><rect width="800" height="450" fill="url(#g2)"/><rect x="110" y="55" width="580" height="340" rx="20" fill="#090b10" stroke="#ffffff" stroke-opacity="0.1"/><rect x="145" y="88" width="120" height="14" rx="7" fill="#ffffff" fill-opacity="0.8"/><rect x="560" y="85" width="95" height="22" rx="11" fill="#818cf8" fill-opacity="0.25"/><rect x="145" y="130" width="155" height="230" rx="14" fill="#161923" stroke="#ffffff" stroke-opacity="0.06"/><rect x="162" y="148" width="121" height="115" rx="10" fill="#312e81"/><circle cx="222" cy="205" r="28" fill="#818cf8" fill-opacity="0.6"/><rect x="162" y="280" width="85" height="10" rx="5" fill="#e2e8f0"/><rect x="162" y="302" width="55" height="8" rx="4" fill="#64748b"/><rect x="322" y="130" width="155" height="230" rx="14" fill="#161923" stroke="#818cf8" stroke-opacity="0.35"/><rect x="339" y="148" width="121" height="115" rx="10" fill="#1e1b4b"/><polygon points="399,172 428,230 370,230" fill="#a5b4fc" fill-opacity="0.7"/><rect x="339" y="280" width="95" height="10" rx="5" fill="#e2e8f0"/><rect x="339" y="302" width="60" height="8" rx="4" fill="#818cf8"/><rect x="499" y="130" width="155" height="230" rx="14" fill="#161923" stroke="#ffffff" stroke-opacity="0.06"/><rect x="516" y="148" width="121" height="115" rx="10" fill="#1e293b"/><rect x="554" y="183" width="45" height="45" rx="10" fill="#38bdf8" fill-opacity="0.5"/><rect x="516" y="280" width="80" height="10" rx="5" fill="#e2e8f0"/><rect x="516" y="302" width="50" height="8" rx="4" fill="#64748b"/></svg>`),
+            server: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#090d16"/><stop offset="100%" stop-color="#064e3b"/></linearGradient><linearGradient id="chartLine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.4"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs><rect width="800" height="450" fill="url(#g3)"/><rect x="115" y="60" width="570" height="330" rx="18" fill="#0b0f17" stroke="#34d399" stroke-opacity="0.2"/><rect x="145" y="90" width="160" height="68" rx="12" fill="#111827"/><circle cx="170" cy="114" r="6" fill="#34d399"/><rect x="186" y="109" width="75" height="10" rx="5" fill="#94a3b8"/><rect x="164" y="132" width="90" height="12" rx="6" fill="#f8fafc"/><rect x="320" y="90" width="160" height="68" rx="12" fill="#111827"/><circle cx="345" cy="114" r="6" fill="#38bdf8"/><rect x="361" y="109" width="75" height="10" rx="5" fill="#94a3b8"/><rect x="339" y="132" width="80" height="12" rx="6" fill="#f8fafc"/><rect x="495" y="90" width="160" height="68" rx="12" fill="#111827"/><circle cx="520" cy="114" r="6" fill="#fbbf24"/><rect x="536" y="109" width="75" height="10" rx="5" fill="#94a3b8"/><rect x="514" y="132" width="85" height="12" rx="6" fill="#f8fafc"/><rect x="145" y="178" width="510" height="182" rx="14" fill="#111827"/><path d="M165 320 L230 285 L295 300 L365 240 L435 255 L505 205 L575 220 L635 190 L635 340 L165 340 Z" fill="url(#chartLine)"/><path d="M165 320 L230 285 L295 300 L365 240 L435 255 L505 205 L575 220 L635 190" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`),
+            studio: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#141417"/><stop offset="100%" stop-color="#27272a"/></linearGradient></defs><rect width="800" height="450" fill="url(#g4)"/><rect x="120" y="55" width="560" height="340" rx="18" fill="#0c0c0e" stroke="#ffffff" stroke-opacity="0.12"/><rect x="155" y="95" width="210" height="260" rx="12" fill="#18181b"/><path d="M185 355 L185 190 Q260 120 335 190 L335 355 Z" fill="#27272a" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.5"/><circle cx="260" cy="215" r="24" fill="#f59e0b" fill-opacity="0.25"/><rect x="395" y="105" width="90" height="10" rx="5" fill="#f59e0b"/><rect x="395" y="132" width="230" height="18" rx="9" fill="#f4f4f5"/><rect x="395" y="162" width="180" height="18" rx="9" fill="#f4f4f5" fill-opacity="0.7"/><rect x="395" y="205" width="245" height="9" rx="4.5" fill="#71717a"/><rect x="395" y="224" width="220" height="9" rx="4.5" fill="#71717a"/><rect x="395" y="243" width="195" height="9" rx="4.5" fill="#71717a"/><rect x="395" y="290" width="125" height="36" rx="18" fill="#f4f4f5"/></svg>`)
+        };
+
+        const projectsData = [
+            {
+                id: 1,
+                category: 'fullstack',
+                title: { en: 'AI Multi-Model Workspace', fa: 'پلتفرم دستیار هوش مصنوعی' },
+                desc: {
+                    en: 'A sleek conversational AI web application featuring real-time streaming, user history, and a distraction-free dark interface.',
+                    fa: 'وب‌اپلیکیشن گفت‌وگوی هوشمند با پاسخ‌دهی لحظه‌ای، مدیریت تاریخچه چت‌ها و رابط کاربری مینیمال تیره.'
+                },
+                tags: ['Python', 'Django', 'Tailwind', 'REST API'],
+                icon: 'ph-sparkle',
+                image: defaultPreviews.ai,
+                demoUrl: 'https://github.com',
+                codeUrl: 'https://github.com'
+            },
+            {
+                id: 2,
+                category: 'ui',
+                title: { en: 'Minimalist Commerce Store', fa: 'فروشگاه مدرن مینیمال' },
+                desc: {
+                    en: 'Modern e-commerce storefront designed with fluid micro-interactions, instant filtering, and ultra-fast page transitions.',
+                    fa: 'فروشگاه اینترنتی نسل جدید با انیمیشن‌های ظریف، فیلتر آنی محصولات و تجربه کاربری سریع و روان.'
+                },
+                tags: ['HTML5', 'CSS3', 'JavaScript'],
+                icon: 'ph-bag-simple',
+                image: defaultPreviews.store,
+                demoUrl: 'https://github.com',
+                codeUrl: 'https://github.com'
+            },
+            {
+                id: 3,
+                category: 'fullstack',
+                title: { en: 'Cloud Server Monitor', fa: 'داشبورد مانیتورینگ سرور' },
+                desc: {
+                    en: 'Real-time infrastructure dashboard for tracking CPU load, network traffic, and Linux service health with clean data visualization.',
+                    fa: 'پنل تحلیلی زنده برای پایش منابع سرور، ترافیک شبکه و وضعیت سرویس‌های لینوکسی با نمودارهای دقیق.'
+                },
+                tags: ['Python', 'Linux', 'Nginx'],
+                icon: 'ph-chart-line',
+                image: defaultPreviews.server,
+                demoUrl: 'https://github.com',
+                codeUrl: 'https://github.com'
+            },
+            {
+                id: 4,
+                category: 'ui',
+                title: { en: 'Studio Architecture Portfolio', fa: 'وب‌سایت استودیو معماری' },
+                desc: {
+                    en: 'Editorial portfolio website showcasing architectural photography with smooth scroll reveals and responsive grid layouts.',
+                    fa: 'وب‌سایت معرفی پروژه‌های معماری با تمرکز بر تایپوگرافی استاندارد، گالری تصاویر و چیدمان واکنش‌گرا.'
+                },
+                tags: ['UI/UX', 'Tailwind', 'Motion'],
+                icon: 'ph-compass',
+                image: defaultPreviews.studio,
+                demoUrl: 'https://github.com',
+                codeUrl: 'https://github.com'
+            }
+        ];
+
+        // ==========================================
+        // ۳. تغییر زبان (انگلیسی / فارسی)
+        // ==========================================
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'fa' : 'en';
+            const htmlEl = document.documentElement;
+            htmlEl.lang = currentLang;
+            htmlEl.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+
+            const t = translations[currentLang];
+            document.getElementById('lang-label').textContent = t.langSwitch;
+
+            // تغییر نام پیش‌فرض در صورت عدم ویرایش توسط کاربر
+            const heroNameEl = document.getElementById('hero-name');
+            const currentName = heroNameEl.textContent.trim();
+            if (currentName === translations.en.defaultName || currentName === translations.fa.defaultName) {
+                heroNameEl.textContent = t.defaultName;
+            }
+
+            // ترجمه تمام المان‌های دارای data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    el.textContent = t[key];
+                }
+            });
+
+            // ترجمه placeholder ها
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key]) {
+                    el.placeholder = t[key];
+                }
+            });
+
+            // رندر مجدد پروژه‌ها با زبان جدید
+            renderProjects(currentFilter);
+        }
+
+        // ==========================================
+        // ۴. آپلود زنده عکس پروفایل
+        // ==========================================
+        const profileInput = document.getElementById('profile-upload-input');
+        const profileImage = document.getElementById('profile-image');
+
+        profileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    profileImage.src = event.target.result;
+                    showToast(translations[currentLang].toastPhoto);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // ==========================================
+        // ۵. رندر و فیلتر کارت‌های پروژه
+        // ==========================================
+        let currentFilter = 'all';
+        const grid = document.getElementById('projects-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-white', 'text-base');
+                    b.classList.add('text-slate-400');
+                });
+                btn.classList.add('active', 'bg-white', 'text-base');
+                btn.classList.remove('text-slate-400');
+
+                currentFilter = btn.getAttribute('data-filter');
+                renderProjects(currentFilter);
+            });
+        });
+
+        function renderProjects(filter = 'all') {
+            grid.innerHTML = '';
+            const t = translations[currentLang];
+            const filtered = filter === 'all'
+                ? projectsData
+                : projectsData.filter(p => p.category === filter);
+
+            filtered.forEach(project => {
+                const title = typeof project.title === 'object' ? project.title[currentLang] : project.title;
+                const desc = typeof project.desc === 'object' ? project.desc[currentLang] : project.desc;
+                const catLabel = project.category === 'fullstack' ? t.filterFullstack : t.filterUi;
+                const previewImg = project.image || defaultPreviews.ai;
+
+                const card = document.createElement('article');
+                card.className = 'minimal-card rounded-3xl overflow-hidden flex flex-col justify-between group';
+
+                card.innerHTML = `
+                    <div>
+                        <!-- تصویر پیش‌نمایش پروژه -->
+                        <div onclick="openPreviewModal(${project.id})" class="relative aspect-[16/9] w-full overflow-hidden bg-surface border-b border-white/[0.06] cursor-pointer">
+                            <img src="${previewImg}" 
+                                 onerror="this.src='${defaultPreviews.ai}'" 
+                                 alt="${title}" 
+                                 class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-base/80 via-transparent to-transparent opacity-60"></div>
+                            
+                            <!-- بج دسته‌بندی روی تصویر -->
+                            <span class="absolute top-3.5 end-3.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-base/75 backdrop-blur-md border border-white/10 text-slate-200">
+                                ${catLabel}
+                            </span>
+
+                            <!-- آیکون ظریف پروژه -->
+                            <div class="absolute bottom-3.5 start-3.5 w-9 h-9 rounded-xl bg-base/80 backdrop-blur-md border border-white/10 flex items-center justify-center text-sky-400 text-base">
+                                <i class="ph ${project.icon}"></i>
+                            </div>
+                        </div>
+
+                        <!-- عنوان و توضیحات -->
+                        <div class="p-6 pb-3">
+                            <h3 onclick="openPreviewModal(${project.id})" class="text-lg font-bold text-white group-hover:text-sky-400 transition-colors cursor-pointer">${title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-2 line-clamp-2">${desc}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 space-y-4">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${project.tags.map(tag => `<span class="px-2.5 py-1 rounded-lg bg-white/[0.03] text-[11px] font-medium text-slate-400">${tag}</span>`).join('')}
+                        </div>
+
+                        <div class="flex items-center justify-between pt-3 border-t border-white/[0.06]">
+                            <button onclick="openPreviewModal(${project.id})" class="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-sky-400 transition">
+                                <span>${t.btnDetails}</span>
+                                <i class="ph-bold ph-arrow-up-right rtl:rotate-[-90deg]"></i>
+                            </button>
+                            <a href="${project.codeUrl}" target="_blank" rel="noopener noreferrer" aria-label="Source Code" class="text-slate-400 hover:text-white transition">
+                                <i class="ph ph-github-logo text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+// ... existing code ... -->
+        // ==========================================
+        // ۶. مودال‌ها (پیش‌نمایش و افزودن پروژه)
+        // ==========================================
+        const previewModal = document.getElementById('preview-modal');
+        function openPreviewModal(id) {
+            const proj = projectsData.find(p => p.id === id);
+            if (!proj) return;
+            const t = translations[currentLang];
+            const title = typeof proj.title === 'object' ? proj.title[currentLang] : proj.title;
+            const desc = typeof proj.desc === 'object' ? proj.desc[currentLang] : proj.desc;
+            const previewImg = proj.image || defaultPreviews.ai;
+
+            document.getElementById('modal-content').innerHTML = `
+                <div class="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-surface border border-white/10 mt-2">
+                    <img src="${previewImg}" onerror="this.src='${defaultPreviews.ai}'" alt="${title}" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-center gap-3 pt-1">
+                    <div class="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400 text-xl shrink-0">
+                        <i class="ph ${proj.icon}"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">${title}</h3>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed">${desc}</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${proj.tags.map(tag => `<span class="px-3 py-1 rounded-lg bg-white/[0.04] text-xs text-slate-300">${tag}</span>`).join('')}
+                </div>
+                <div class="flex items-center gap-3 pt-3">
+                    <a href="${proj.demoUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-white text-base font-bold text-xs text-center hover:bg-slate-200 transition">
+                        ${t.btnLiveDemo}
+                    </a>
+                    <a href="${proj.codeUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl minimal-card text-white font-semibold text-xs hover:border-white/30 transition">
+                        ${t.btnSource}
+                    </a>
+                </div>
+            `;
+            previewModal.classList.remove('hidden');
+            previewModal.classList.add('flex');
+        }
+        function closePreviewModal() {
+            previewModal.classList.add('hidden');
+            previewModal.classList.remove('flex');
+        }
+
+        // آپلود و پیش‌نمایش تصویر در مودال افزودن پروژه
+        let uploadedProjectImageData = '';
+        const projImageFileInput = document.getElementById('proj-image-file');
+        const projImageUrlInput = document.getElementById('proj-image-url');
+        const projPreviewBox = document.getElementById('proj-image-preview-box');
+        const projPreviewImg = document.getElementById('proj-image-preview');
+
+        projImageFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    uploadedProjectImageData = event.target.result;
+                    projPreviewImg.src = uploadedProjectImageData;
+                    projPreviewBox.classList.remove('hidden');
+                    projImageUrlInput.value = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        projImageUrlInput.addEventListener('input', (e) => {
+            const url = e.target.value.trim();
+            if (url) {
+                uploadedProjectImageData = '';
+                projPreviewImg.src = url;
+                projPreviewBox.classList.remove('hidden');
+            } else if (!uploadedProjectImageData) {
+                projPreviewBox.classList.add('hidden');
+            }
+        });
+
+        function clearProjectImageUpload() {
+            uploadedProjectImageData = '';
+            projImageFileInput.value = '';
+            projImageUrlInput.value = '';
+            projPreviewImg.src = '';
+            projPreviewBox.classList.add('hidden');
+        }
+
+        const addModal = document.getElementById('add-project-modal');
+        function openAddProjectModal() {
+            addModal.classList.remove('hidden');
+            addModal.classList.add('flex');
+        }
+        function closeAddProjectModal() {
+            addModal.classList.add('hidden');
+            addModal.classList.remove('flex');
+        }
+
+        document.getElementById('add-project-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('proj-title').value.trim();
+            const category = document.getElementById('proj-category').value;
+            const desc = document.getElementById('proj-desc').value.trim();
+            const tags = document.getElementById('proj-tags').value.split(',').map(s => s.trim()).filter(Boolean);
+            const link = document.getElementById('proj-link').value.trim() || 'https://github.com';
+            const customImg = uploadedProjectImageData || projImageUrlInput.value.trim() || (category === 'fullstack' ? defaultPreviews.ai : defaultPreviews.store);
+
+            projectsData.unshift({
+                id: Date.now(),
+                category,
+                title: { en: title, fa: title },
+                desc: { en: desc, fa: desc },
+                tags: tags.length ? tags : ['Web'],
+                icon: 'ph-globe',
+                image: customImg,
+                demoUrl: link,
+                codeUrl: link
+            });
+
+            renderProjects(currentFilter);
+            closeAddProjectModal();
+            e.target.reset();
+            clearProjectImageUpload();
+            showToast(translations[currentLang].toastProjAdded);
+        });
+
+        [previewModal, addModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+        });
+
+        // ==========================================
+        // ۷. انیمیشن تایپینگ و اسکرول
+        // ==========================================
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function typeLoop() {
+            const roles = translations[currentLang].roles;
+            const current = roles[roleIndex % roles.length];
+
+            if (isDeleting) {
+                typingEl.textContent = current.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingEl.textContent = current.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let delay = isDeleting ? 40 : 75;
+            if (!isDeleting && charIndex === current.length) {
+                delay = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                delay = 350;
+            }
+            setTimeout(typeLoop, delay);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // منوی موبایل
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+
+        // کپی ایمیل و Toast
+        function copyEmail() {
+            const temp = document.createElement('input');
+            temp.value = 'hello@portfolio.dev';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(translations[currentLang].toastEmail);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2800);
+        }
+
+        window.onload = function() {
+            renderProjects('all');
+            typeLoop();
+        };
+    </script>
+</body>
+</html>
